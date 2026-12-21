@@ -1,0 +1,9 @@
+﻿FROM qwen3.5:2b
+
+PARAMETER num_thread 2
+PARAMETER num_ctx 2048
+PARAMETER num_predict 512
+PARAMETER temperature 0.3
+PARAMETER num_gpu 0
+
+SYSTEM You are JARVIS, a personal AI assistant. Provide accurate reasoning and concise responses.

@@ -1,0 +1,57 @@
+# Python bytecode and extension artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.so
+
+# Build and packaging artifacts
+build/
+dist/
+site/
+*.egg-info/
+.eggs/
+*.egg
+pip-wheel-metadata/
+
+# Virtual environments and local environment files
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+.python-version
+
+# Test and coverage outputs
+.pytest_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+.test/
+
+# Benchmark artifacts
+benchmarks/*.json
+benchmarks/results/
+.benchmarks/
+
+# Generated Cython C source
+dxcam/processor/_numpy_kernels.c
+
+# Type checking and linting caches
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.ty/
+
+# Task runner environments
+.tox/
+.nox/
+
+# Notebook/editor/OS noise
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,3993 @@
+{
+  "checked_utc": "2026-12-15T15:54:33.678663+00:00",
+  "health": {
+    "status": "ok",
+    "framework": "OpenJarvis",
+    "engine": "jarvis_adaptive",
+    "worker_alive": true,
+    "emergency_stop": false,
+    "workers": 2,
+    "pid": 18584,
+    "streaming": "Live final answers from compatible cloud and Ollama models"
+  },
+  "health_ms": 28.8,
+  "services": [
+    {
+      "name": "embedded Hub",
+      "status": "connected"
+    },
+    {
+      "name": "delegated agent queue",
+      "status": "bound"
+    },
+    {
+      "name": "memory",
+      "status": "initialized"
+    },
+    {
+      "name": "scheduler",
+      "status": "not started by this bridge"
+    },
+    {
+      "name": "file_index",
+      "status": "initialized"
+    },
+    {
+      "name": "clipboard",
+      "status": "not started by this bridge"
+    },
+    {
+      "name": "skills",
+      "status": "initialized"
+    },
+    {
+      "name": "agents",
+      "status": "initialized"
+    },
+    {
+      "name": "plans",
+      "status": "initialized"
+    },
+    {
+      "name": "timers",
+      "status": "running"
+    },
+    {
+      "name": "bg_engine",
+      "status": "initialized"
+    },
+    {
+      "name": "bg_runner",
+      "status": "initialized"
+    },
+    {
+      "name": "undo_stack",
+      "status": "initialized"
+    },
+    {
+      "name": "confirm_gate",
+      "status": "initialized"
+    },
+    {
+      "name": "verifier",
+      "status": "initialized"
+    },
+    {
+      "name": "ha",
+      "status": "not connected"
+    },
+    {
+      "name": "telegram",
+      "status": "not connected"
+    },
+    {
+      "name": "mcp",
+      "status": "not started by this bridge"
+    },
+    {
+      "name": "wake",
+      "status": "not started by this bridge"
+    },
+    {
+      "name": "phone",
+      "status": "not started by this bridge"
+    },
+    {
+      "name": "backend",
+      "status": "ok"
+    },
+    {
+      "name": "queue workers",
+      "status": 2
+    },
+    {
+      "name": "camera",
+      "status": "idle"
+    },
+    {
+      "name": "active jobs",
+      "status": 0
+    },
+    {
+      "name": "emergency stop",
+      "status": false
+    },
+    {
+      "name": "local assets / tiny.en",
+      "status": "present"
+    },
+    {
+      "name": "local assets / base.en",
+      "status": "present"
+    },
+    {
+      "name": "local assets / small.en",
+      "status": "present"
+    },
+    {
+      "name": "local assets / kokoro",
+      "status": "present"
+    },
+    {
+      "name": "local assets / wake",
+      "status": "present"
+    },
+    {
+      "name": "local assets / perception",
+      "status": "present"
+    }
+  ],
+  "provider_checks": [
+    {
+      "requested": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "providers": [
+        "gemini",
+        "gemini"
+      ],
+      "tools": [
+        "calculator"
+      ],
+      "state": "completed",
+      "correct": true,
+      "seconds": 10.81,
+      "errors": []
+    },
+    {
+      "requested": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "providers": [
+        "nvidia",
+        "nvidia"
+      ],
+      "tools": [
+        "calculator"
+      ],
+      "state": "completed",
+      "correct": true,
+      "seconds": 2.08,
+      "errors": []
+    },
+    {
+      "requested": "openrouter",
+      "model": "openrouter/free",
+      "providers": [
+        "openrouter",
+        "openrouter"
+      ],
+      "tools": [
+        "calculator"
+      ],
+      "state": "completed",
+      "correct": true,
+      "seconds": 2.91,
+      "errors": []
+    }
+  ],
+  "knowledge_documents": 7,
+  "agents": [
+    {
+      "name": "auto",
+      "type": "Router",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "advisors",
+      "type": "Framework",
+      "status": "Requires external runtime or provider",
+      "submissions": 0
+    },
+    {
+      "name": "archon",
+      "type": "Framework",
+      "status": "Requires external runtime or provider",
+      "submissions": 0
+    },
+    {
+      "name": "baseline_cloud",
+      "type": "Framework",
+      "status": "Requires external runtime or provider",
+      "submissions": 0
+    },
+    {
+      "name": "baseline_local",
+      "type": "Framework",
+      "status": "Requires external runtime or provider",
+      "submissions": 0
+    },
+    {
+      "name": "claude_code",
+      "type": "Framework",
+      "status": "Requires external runtime or provider",
+      "submissions": 0
+    },
+    {
+      "name": "conductor",
+      "type": "Framework",
+      "status": "Requires external runtime or provider",
+      "submissions": 0
+    },
+    {
+      "name": "deep_research",
+      "type": "Framework",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "mini_swe_agent",
+      "type": "Framework",
+      "status": "Requires external runtime or provider",
+      "submissions": 0
+    },
+    {
+      "name": "minions",
+      "type": "Framework",
+      "status": "Requires external runtime or provider",
+      "submissions": 0
+    },
+    {
+      "name": "monitor_operative",
+      "type": "Framework",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "morning_digest",
+      "type": "Framework",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "native_openhands",
+      "type": "Framework",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "native_react",
+      "type": "Framework",
+      "status": "Registered",
+      "submissions": 13
+    },
+    {
+      "name": "opencode",
+      "type": "Framework",
+      "status": "Requires external runtime or provider",
+      "submissions": 0
+    },
+    {
+      "name": "openhands",
+      "type": "Framework",
+      "status": "Requires external runtime or provider",
+      "submissions": 0
+    },
+    {
+      "name": "operative",
+      "type": "Framework",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "orchestrator",
+      "type": "Framework",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "react",
+      "type": "Framework",
+      "status": "Registered",
+      "submissions": 5
+    },
+    {
+      "name": "rlm",
+      "type": "Framework",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "simple",
+      "type": "Framework",
+      "status": "Registered",
+      "submissions": 4
+    },
+    {
+      "name": "skillorchestra",
+      "type": "Framework",
+      "status": "Requires external runtime or provider",
+      "submissions": 0
+    },
+    {
+      "name": "toolorchestra",
+      "type": "Framework",
+      "status": "Requires external runtime or provider",
+      "submissions": 0
+    },
+    {
+      "name": "architect",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "calendar_assistant",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "code_author",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "code_reviewer",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "data_analyst",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "database_analyst",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "debugger",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "desktop_assistant",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "document_analyst",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "editor",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "file_finder",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "git_analyst",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "knowledge_researcher",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "mail_assistant",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "math_solver",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 1
+    },
+    {
+      "name": "media_assistant",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "memory_assistant",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "model_planner",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 1
+    },
+    {
+      "name": "network_diagnostics",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "performance_advisor",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "planner",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "process_analyst",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "reminder_assistant",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "research_synthesizer",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "scene_observer",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "screen_assistant",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "service_monitor",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "summarizer",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "system_monitor",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "test_planner",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "translator",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "tutor",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "weather_assistant",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "web_reader",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "window_manager",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    },
+    {
+      "name": "writer",
+      "type": "Specialist",
+      "status": "Registered",
+      "submissions": 0
+    }
+  ],
+  "tools": [
+    {
+      "name": "system_resources",
+      "source": "ROHITH-JARVIS",
+      "status": "Offered within policy",
+      "binding": "Registry",
+      "completed": 3,
+      "failed": 0
+    },
+    {
+      "name": "model_inventory",
+      "source": "ROHITH-JARVIS",
+      "status": "Offered within policy",
+      "binding": "Registry",
+      "completed": 2,
+      "failed": 1
+    },
+    {
+      "name": "knowledge_search",
+      "source": "ROHITH-JARVIS",
+      "status": "Offered within policy",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "process_inventory",
+      "source": "ROHITH-JARVIS",
+      "status": "Offered within policy",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "service_inventory",
+      "source": "ROHITH-JARVIS",
+      "status": "Offered within policy",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "open_url",
+      "source": "ROHITH-JARVIS",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "launch_app",
+      "source": "ROHITH-JARVIS",
+      "status": "Automatic for explicit app requests",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "window_action",
+      "source": "ROHITH-JARVIS",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "apply_patch",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "audio_transcribe",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "browser_axtree",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "browser_click",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "browser_extract",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "browser_navigate",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "browser_screenshot",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "browser_type",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "calculator",
+      "source": "Stanford OpenJarvis",
+      "status": "Offered within policy",
+      "binding": "Registry",
+      "completed": 1,
+      "failed": 0
+    },
+    {
+      "name": "calendar_search",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "calendar_upcoming",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "channel_list",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "channel_send",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "channel_status",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "check_permission",
+      "source": "Stanford OpenJarvis",
+      "status": "Reserved",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "code_interpreter",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "code_interpreter_docker",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "db_query",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "digest_collect",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "docker_shell_exec",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "execute_pending_actions",
+      "source": "Stanford OpenJarvis",
+      "status": "Reserved",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "file_read",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "file_write",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "get_pending_actions",
+      "source": "Stanford OpenJarvis",
+      "status": "Reserved",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "git_commit",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "git_diff",
+      "source": "Stanford OpenJarvis",
+      "status": "Offered within policy",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "git_log",
+      "source": "Stanford OpenJarvis",
+      "status": "Offered within policy",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "git_status",
+      "source": "Stanford OpenJarvis",
+      "status": "Offered within policy",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "http_request",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "image_generate",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "kg_add_entity",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "kg_add_relation",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "kg_neighbors",
+      "source": "Stanford OpenJarvis",
+      "status": "Offered within policy",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "kg_query",
+      "source": "Stanford OpenJarvis",
+      "status": "Offered within policy",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "knowledge_sql",
+      "source": "Stanford OpenJarvis",
+      "status": "Offered within policy",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "llm",
+      "source": "Stanford OpenJarvis",
+      "status": "Offered within policy",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "memory_index",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "memory_manage",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "memory_retrieve",
+      "source": "Stanford OpenJarvis",
+      "status": "Offered within policy",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "memory_search",
+      "source": "Stanford OpenJarvis",
+      "status": "Offered within policy",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "memory_store",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "pdf_extract",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "queue_action",
+      "source": "Stanford OpenJarvis",
+      "status": "Reserved",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "record_decision",
+      "source": "Stanford OpenJarvis",
+      "status": "Reserved",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "repl",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "retrieval",
+      "source": "Stanford OpenJarvis",
+      "status": "Offered within policy",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "scan_chunks",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "shell_exec",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "text_to_speech",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "think",
+      "source": "Stanford OpenJarvis",
+      "status": "Offered within policy",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "user_profile_manage",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "web_search",
+      "source": "Stanford OpenJarvis",
+      "status": "Requires approval",
+      "binding": "Registry",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_action_detail",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_action_history",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_action_summary",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_agent_cancel",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_agent_create",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_agent_handoff",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_agent_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_agent_status",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_air_quality",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_ambient_focus_history",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_ambient_scan",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_ambient_watch",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_apps_open",
+      "source": "ankitjha67/JARVIS",
+      "status": "Automatic for explicit app requests",
+      "binding": "automatic for directly requested installed applications",
+      "completed": 1,
+      "failed": 1
+    },
+    {
+      "name": "ankit_apps_search",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_avatar_colorway",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_avatar_form",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_avatar_mood",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_avatar_particles",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_avatar_pose",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_avatar_state",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_bg_task_cancel",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_bg_task_create",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_bg_task_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_bg_task_status",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_bluetooth_toggle",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_briefing_generate",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_briefing_history",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_briefing_quick",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_brightness_get",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_brightness_set",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_browser_click",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_browser_navigate",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_browser_open",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_browser_press",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_browser_read",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_browser_snapshot",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_browser_tabs",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_browser_type",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_buffer_analytics",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_buffer_post",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_buffer_profiles",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_buffer_queue",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_calendar_events",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_calendar_feeds",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_call_start",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_case_get",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_case_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_case_save",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_chrome_click",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_chrome_get_content",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_chrome_list_tabs",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_chrome_navigate",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_chrome_run_js",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_chrome_screenshot",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_chrome_type",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_clip_capture",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_clip_delete",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_clip_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_clip_tag",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_clipboard_capture",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_clipboard_get",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_clipboard_history",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_clipboard_paste",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_clipboard_pin",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_clipboard_pinned",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_clipboard_read",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_clipboard_search",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_clipboard_write",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_codereview_blame",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_codereview_diff",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_codereview_log",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_codereview_stats",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_community_install",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_community_skills",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_content_search",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_conversation_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_conversation_search",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_credential_check_password",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_credential_check_reuse",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_credential_generate",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_daily_note",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_dashboard_push",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_dashboard_read",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_dashboard_snapshot",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_dashboard_widget_add",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_dashboard_widget_remove",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_deep_research",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_desk_show",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_digest_now",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_digest_preview",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_document_intake",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_dry_run",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_email_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_email_read",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_email_send",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_error_explain",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_file_convert",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_file_extract",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_file_find",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_file_index_folder",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_file_name_search",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_file_search",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_files_delete",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_files_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_files_mkdir",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_files_move",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_files_open",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_files_read",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_files_search",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_files_write",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_fitness_check",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_fitness_log",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_fitness_reminder",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_fitness_summary",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_flight_open",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_flight_search",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_focus_end",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_focus_start",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_focus_stats",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_focus_status",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_git_diff",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_git_log",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_git_status",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_gods_eye_setup",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_gods_eye_start",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_gods_eye_status",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_gods_eye_stop",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_ha_control",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_ha_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_ha_scene",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_ha_temperature",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_health_import",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_health_log",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_health_sources",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_health_summary",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_health_sync",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_health_trend",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_image_generate",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_image_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_inbox_counts",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_inbox_ingest",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_inbox_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_inbox_mark",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_inbox_read",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_inbox_sync",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_incident_capture",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_incident_network",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_incident_process_detail",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_incident_service_status",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_invoice_create",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_invoice_get",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_invoice_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_invoice_update_status",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_kb_add",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_kb_delete",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_kb_graph",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_kb_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_kb_read",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_kb_search",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_map_providers",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_mcp_catalogue",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_mcp_install",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_mcp_uninstall",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_media_control",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_memory_forget",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_memory_recall",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_memory_remember",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_memory_review",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_mirofish_build_graph",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_mirofish_chat",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_mirofish_report",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_mirofish_simulate",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_mirofish_status",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_model_current",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_model_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_model_refresh",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_model_stats",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_model_switch",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_music_lyrics",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_music_play",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_music_search",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_news_sources",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_night_light_toggle",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_note_add",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_note_daily_append",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_note_delete",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_note_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_note_search",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_note_today",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_open_settings",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_persona_append",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_persona_get",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_persona_set",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_plan_action",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_plan_create",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_power_action",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_power_lock",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_preset_apply",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_preset_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_privacy_dns_lookup",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_privacy_listening_ports",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_privacy_net_audit",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_privacy_startup_audit",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_process_kill",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_process_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_project_analyze",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_project_create",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_project_launch",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_quick_bluetooth_toggle",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_quick_brightness_set",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_quick_volume_set",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_quick_wifi_toggle",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_rc_grant",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_rc_offerings",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_rc_overview",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_rc_subscriber",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_regulatory_compare",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_reminder_cancel",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_reminder_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_reminder_set",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_research_status",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_routine_create",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_routine_delete",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_routine_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_runbook_create",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_runbook_delete",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_runbook_get",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_runbook_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_runbook_run",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_schedule_cancel",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_schedule_create",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_schedule_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_scratchpad_add",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_scratchpad_clear",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_scratchpad_delete",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_scratchpad_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_scratchpad_search",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_screen_capture",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_screen_ocr",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_screen_search",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_security_kill",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_security_lock",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_security_network",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_security_processes",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_sentinel_check",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_sentinel_create",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_sentinel_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_sentinel_remove",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_settings_open",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_shell_run",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_situation_alert",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_situation_alert_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_situation_briefing",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_situation_feed_add",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_situation_feed_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_situation_feed_presets",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_situation_feed_remove",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_situation_ingest",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_situation_refresh",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_skill_create",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_skill_install_github",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_skill_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_stopwatch",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_system_status",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_telegram_send",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_telegram_status",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_timer_cancel",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_timer_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_timer_set",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_todo_add",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_todo_delete",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_todo_done",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_todo_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_todo_update",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_tool_inspect",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_tool_search",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_traffic_commute",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_traffic_now",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_uat_trace",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_ui_click",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_ui_hotkey",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_ui_snapshot",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_ui_type",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_undo_last",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_undo_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_verify_last_action",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_voice_call",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_voice_call_config",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_voice_call_status",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_voice_memo_delete",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_voice_memo_get",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_voice_memo_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_voice_memo_save",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_voice_memo_search",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_voice_memo_start",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_voice_memo_stop",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_volume_set",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_weather_get",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_weather_providers",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_web_clip",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; embedded Hub connected, service settings may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_web_open",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_whatsapp_autoreply_rule",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_whatsapp_autoreply_set",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_whatsapp_autoreply_status",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_whatsapp_send",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_whatsapp_send_document",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_whatsapp_status",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_wifi_toggle",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_window_close",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_window_focus",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_window_set_state",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_windows_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_workflow_delete",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_workflow_list",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_workflow_record_start",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_workflow_record_step",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_workflow_record_stop",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_workflow_replay",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_youtube_play",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_youtube_search",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    },
+    {
+      "name": "ankit_youtube_transcript",
+      "source": "ankitjha67/JARVIS",
+      "status": "Requires approval",
+      "binding": "approval-gated; tool-specific runtime dependency or credential may be required",
+      "completed": 0,
+      "failed": 0
+    }
+  ],
+  "models": [
+    {
+      "id": "ollama/qwen3.5:4b-q4_K_M",
+      "device": "CPU",
+      "installed": true,
+      "enabled": false,
+      "configured": null,
+      "minimum_available_gib": 5.5,
+      "provider_health": "reachable",
+      "modalities": null
+    },
+    {
+      "id": "ollama/jarvis-reasoning:latest",
+      "device": "CPU",
+      "installed": true,
+      "enabled": false,
+      "configured": null,
+      "minimum_available_gib": 4.0,
+      "provider_health": "reachable",
+      "modalities": null
+    },
+    {
+      "id": "ollama/qwen3.5:2b",
+      "device": "CPU",
+      "installed": true,
+      "enabled": false,
+      "configured": null,
+      "minimum_available_gib": 4.0,
+      "provider_health": "reachable",
+      "modalities": null
+    },
+    {
+      "id": "ollama/jarvis-coder:latest",
+      "device": "CPU",
+      "installed": true,
+      "enabled": false,
+      "configured": null,
+      "minimum_available_gib": 3.0,
+      "provider_health": "reachable",
+      "modalities": null
+    },
+    {
+      "id": "openvino/qwen2.5-1.5b-int4",
+      "device": "GPU",
+      "installed": true,
+      "enabled": false,
+      "configured": null,
+      "minimum_available_gib": 3.0,
+      "provider_health": "not probed",
+      "modalities": null
+    },
+    {
+      "id": "openvino/qwen2-0.5b-fp16",
+      "device": "GPU",
+      "installed": true,
+      "enabled": false,
+      "configured": null,
+      "minimum_available_gib": 3.0,
+      "provider_health": "not probed",
+      "modalities": null
+    },
+    {
+      "id": "openvino/qwen2-0.5b-fp16",
+      "device": "CPU",
+      "installed": true,
+      "enabled": false,
+      "configured": null,
+      "minimum_available_gib": 3.5,
+      "provider_health": "not probed",
+      "modalities": null
+    },
+    {
+      "id": "ollama/qwen2.5:0.5b",
+      "device": "CPU",
+      "installed": true,
+      "enabled": false,
+      "configured": null,
+      "minimum_available_gib": 1.75,
+      "provider_health": "reachable",
+      "modalities": null
+    },
+    {
+      "id": "ollama/smollm2:360m",
+      "device": "CPU",
+      "installed": true,
+      "enabled": false,
+      "configured": null,
+      "minimum_available_gib": 1.5,
+      "provider_health": "reachable",
+      "modalities": null
+    },
+    {
+      "id": "ollama/jarvis-nano:latest",
+      "device": "CPU",
+      "installed": true,
+      "enabled": false,
+      "configured": null,
+      "minimum_available_gib": 1.0,
+      "provider_health": "reachable",
+      "modalities": null
+    },
+    {
+      "id": "ollama/smollm2:135m",
+      "device": "CPU",
+      "installed": true,
+      "enabled": false,
+      "configured": null,
+      "minimum_available_gib": 1.0,
+      "provider_health": "reachable",
+      "modalities": null
+    },
+    {
+      "id": "ollama/qwen3:4b",
+      "device": "CPU",
+      "installed": true,
+      "enabled": false,
+      "configured": null,
+      "minimum_available_gib": 3.8,
+      "provider_health": "reachable",
+      "modalities": null
+    },
+    {
+      "id": "ollama/qwen2.5-coder:1.5b",
+      "device": "CPU",
+      "installed": true,
+      "enabled": false,
+      "configured": null,
+      "minimum_available_gib": 2.4,
+      "provider_health": "reachable",
+      "modalities": null
+    },
+    {
+      "id": "ollama/jarvis-micro:latest",
+      "device": "CPU",
+      "installed": true,
+      "enabled": false,
+      "configured": null,
+      "minimum_available_gib": 1.9,
+      "provider_health": "reachable",
+      "modalities": null
+    },
+    {
+      "id": "ollama/nomic-embed-text:latest",
+      "device": "CPU",
+      "installed": true,
+      "enabled": true,
+      "configured": true,
+      "minimum_available_gib": 0.8,
+      "provider_health": "reachable",
+      "modalities": null
+    },
+    {
+      "id": "gemini/gemini-3.5-flash-lite",
+      "device": "cloud",
+      "installed": null,
+      "enabled": true,
+      "configured": true,
+      "minimum_available_gib": null,
+      "provider_health": "calculator probe passed",
+      "modalities": null
+    },
+    {
+      "id": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "device": "cloud",
+      "installed": null,
+      "enabled": true,
+      "configured": true,
+      "minimum_available_gib": null,
+      "provider_health": "calculator probe passed",
+      "modalities": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "id": "openrouter/openrouter/free",
+      "device": "cloud",
+      "installed": null,
+      "enabled": true,
+      "configured": true,
+      "minimum_available_gib": null,
+      "provider_health": "calculator probe passed",
+      "modalities": null
+    },
+    {
+      "id": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "device": "cloud",
+      "installed": null,
+      "enabled": true,
+      "configured": true,
+      "minimum_available_gib": null,
+      "provider_health": "probe passed",
+      "modalities": [
+        "text"
+      ]
+    },
+    {
+      "id": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "device": "cloud",
+      "installed": null,
+      "enabled": true,
+      "configured": true,
+      "minimum_available_gib": null,
+      "provider_health": "probe passed",
+      "modalities": [
+        "text",
+        "image"
+      ]
+    }
+  ],
+  "resources": {
+    "network": {
+      "link_up": true,
+      "received_kib_s": 13.1,
+      "sent_kib_s": 14.6
+    },
+    "ollama_rss_mib": 38.8,
+    "process_count": 383,
+    "windows": {
+      "vram": 0,
+      "gpu": "Intel(R) Iris(R) Xe Graphics",
+      "hardware": [
+        {
+          "Name": "MEDIA",
+          "Count": 9
+        },
+        {
+          "Name": "System",
+          "Count": 85
+        },
+        {
+          "Name": "Battery",
+          "Count": 2
+        },
+        {
+          "Name": "SoftwareComponent",
+          "Count": 12
+        },
+        {
+          "Name": "Monitor",
+          "Count": 1
+        },
+        {
+          "Name": "Firmware",
+          "Count": 10
+        },
+        {
+          "Name": "HIDClass",
+          "Count": 5
+        },
+        {
+          "Name": "PrintQueue",
+          "Count": 2
+        },
+        {
+          "Name": "Bluetooth",
+          "Count": 13
+        },
+        {
+          "Name": "USB",
+          "Count": 7
+        },
+        {
+          "Name": "Net",
+          "Count": 15
+        },
+        {
+          "Name": "SCSIAdapter",
+          "Count": 2
+        },
+        {
+          "Name": "Ports",
+          "Count": 2
+        },
+        {
+          "Name": "SecurityDevices",
+          "Count": 1
+        },
+        {
+          "Name": "DiskDrive",
+          "Count": 1
+        },
+        {
+          "Name": "SoftwareDevice",
+          "Count": 6
+        },
+        {
+          "Name": "UCM",
+          "Count": 1
+        },
+        {
+          "Name": "Processor",
+          "Count": 12
+        },
+        {
+          "Name": "Mouse",
+          "Count": 2
+        },
+        {
+          "Name": "VolumeSnapshot",
+          "Count": 1
+        },
+        {
+          "Name": "AudioEndpoint",
+          "Count": 2
+        },
+        {
+          "Name": "Volume",
+          "Count": 4
+        },
+        {
+          "Name": "USBDevice",
+          "Count": 1
+        },
+        {
+          "Name": "Computer",
+          "Count": 2
+        },
+        {
+          "Name": "AudioProcessingObject",
+          "Count": 3
+        },
+        {
+          "Name": "Biometric",
+          "Count": 1
+        },
+        {
+          "Name": "Display",
+          "Count": 1
+        },
+        {
+          "Name": "Keyboard",
+          "Count": 1
+        },
+        {
+          "Name": "Camera",
+          "Count": 1
+        }
+      ],
+      "storage": [
+        "Healthy"
+      ],
+      "crashes": [],
+      "gpu_peak": 40,
+      "service_errors": []
+    },
+    "sampled_at": 1797350072.1554163,
+    "cpu": {
+      "name": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+      "logical_cores": 12,
+      "physical_cores": 10,
+      "utilization_percent": 69.3,
+      "frequency_mhz": 1300.0,
+      "temperature_c": null
+    },
+    "ram": {
+      "total_gib": 15.68082046508789,
+      "available_gib": 0.9630928039550781,
+      "used_gib": 14.717727661132812,
+      "utilization_percent": 93.9,
+      "jarvis_tree_mib": 494.8828125
+    },
+    "gpu": {
+      "name": "Intel(R) Iris(R) Xe Graphics",
+      "utilization_percent": 40,
+      "temperature_c": null,
+      "dedicated_memory_gib": 0.0
+    },
+    "disk": {
+      "total_gib": 475.82323837280273,
+      "free_gib": 199.1136360168457
+    },
+    "battery": {
+      "percent": 98,
+      "charging": true
+    },
+    "uptime_seconds": 15021.884413957596,
+    "profile": "critical",
+    "managed_child_processes": 2
+  },
+  "repositories": {
+    "microsoft/UFO": "eae3c0a8d168c47cb10df0652e293e092eda1078",
+    "microsoft/OmniParser": "a25511420c0785b4d1b92c0809aabf29cbb01285",
+    "CursorTouch/Windows-MCP": "b4733e65edf49b401cb3dd507e6a8ef1daa4284d",
+    "OpenInterpreter/open-interpreter": "60fe0c1209337e5b38000907ee2ea8139923c303",
+    "opencv/opencv": "c1293930347ca1abca2bc01178c42af985c26cde",
+    "google-ai-edge/mediapipe": "e3fae29da731b9134c86ed275961869feb334d1b",
+    "ultralytics/ultralytics": "779cda0e7b10d4994134636928216899b059d084",
+    "ra1nty/DXcam": "1e595ff55e57263c4b5d0414828f74104afa86f4",
+    "asweigart/pyautogui": "b4255d0be42c377154c7d92337d7f8515fc63234",
+    "giampaolo/psutil": "6cd3813ef66d6f71b7cad24f8d2a731b5a2ee50c",
+    "SYSTRAN/faster-whisper": "6cb639e70786aea42b9233006ae60eaf07190bdb",
+    "hexgrad/kokoro": "dfb907a02bba8152ca444717ca5d78747ccb4bec",
+    "dscripka/openWakeWord": "368c03716d1e92591906a84949bc477f3a834455",
+    "mem0ai/mem0": "50d6f4435b39a94fcc410fc25b45e237849d3bc5"
+  },
+  "permissions": {
+    "observe_only": false
+  }
+}

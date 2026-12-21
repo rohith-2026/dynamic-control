@@ -1,0 +1,30 @@
+# Native OpenJarvis agents are loaded from the pinned core/openjarvis checkout.
+# Installing upstream's full bundle would downgrade the working HTTPX stack for
+# an unused Telegram integration. Only the API's missing runtime packages are added.
+fastapi==0.168.1
+uvicorn==0.57.0
+starlette==1.10.0
+annotated-doc==0.0.7
+opentelemetry-api==1.46.1
+
+# Preserve the existing inference environment.
+httpx==0.29.0
+litellm==1.113.5
+pydantic==2.14.4
+jsonschema==4.26.0
+psutil==7.2.2
+python-dotenv==1.2.4
+openai==3.69.1
+ddgs==9.16.1
+pypdf==7.4.0
+loguru==0.7.2
+yt-dlp==2026.12.12
+python-docx==1.2.0
+pywinauto==0.6.9
+pywin32==312
+APScheduler==3.11.3
+playwright==1.66.0
+faster-whisper==1.2.1
+mcp==2.3.0
+boto3==1.45.0
+websockets==17.4

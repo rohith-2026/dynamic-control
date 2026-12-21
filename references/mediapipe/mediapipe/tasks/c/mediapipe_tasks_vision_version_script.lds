@@ -1,0 +1,19 @@
+VERS_1.0 {
+  global:
+    MpErrorFree;
+    MpFaceDetector*;
+    MpFaceLandmarker*;
+    MpFlatbuffer*;
+    MpGestureRecognizer*;
+    MpHandLandmarker*;
+    MpHolisticLandmarker*;
+    MpImage*;
+    MpInteractiveSegmenter*;
+    MpObjectDetector*;
+    MpPoseLandmarker*;
+    MpRemoveLoggingCallback;
+    MpSetLoggingCallback;
+    MpStringList*;
+  local:
+    *;
+};

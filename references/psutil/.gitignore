@@ -1,0 +1,15 @@
+*.bak
+*.egg-info
+*.orig
+*.pyc
+*.pyd
+*.rej
+*.so
+*.swp
+.coverage
+.idea/
+.venv/
+build/
+docs/_build/
+dist/
+wheelhouse/

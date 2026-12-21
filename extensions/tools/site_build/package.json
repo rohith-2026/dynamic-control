@@ -1,0 +1,7 @@
+{
+  "name": "jarvis-site-build",
+  "private": true,
+  "dependencies": {
+    "@esbuild/win32-x64": "0.28.2"
+  }
+}

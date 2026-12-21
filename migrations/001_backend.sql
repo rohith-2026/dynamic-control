@@ -1,0 +1,15 @@
+CREATE TABLE IF NOT EXISTS schema_migrations(version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, private INTEGER NOT NULL DEFAULT 0, created_at REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY, session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE, role TEXT NOT NULL CHECK(role IN ('user','assistant')), content TEXT NOT NULL, created_at REAL NOT NULL);
+CREATE INDEX IF NOT EXISTS messages_session ON messages(session_id,id);
+CREATE TABLE IF NOT EXISTS tasks(id TEXT PRIMARY KEY, session_id TEXT NOT NULL REFERENCES sessions(id), description TEXT NOT NULL, state TEXT NOT NULL, request TEXT NOT NULL, result TEXT, error TEXT, created_at REAL NOT NULL, started_at REAL, completed_at REAL);
+CREATE INDEX IF NOT EXISTS tasks_state ON tasks(state,created_at);
+CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, task_id TEXT REFERENCES tasks(id) ON DELETE CASCADE, type TEXT NOT NULL, payload TEXT NOT NULL, created_at REAL NOT NULL);
+CREATE INDEX IF NOT EXISTS events_task ON events(task_id,id);
+CREATE TABLE IF NOT EXISTS knowledge_documents(id INTEGER PRIMARY KEY, name TEXT NOT NULL, digest TEXT NOT NULL UNIQUE, byte_count INTEGER NOT NULL, created_at REAL NOT NULL);
+CREATE VIRTUAL TABLE IF NOT EXISTS knowledge_chunks USING fts5(document_id UNINDEXED,title,content,tokenize='unicode61');
+CREATE TABLE IF NOT EXISTS knowledge_vectors(chunk_id INTEGER PRIMARY KEY,model TEXT NOT NULL,dimensions INTEGER NOT NULL,embedding BLOB NOT NULL);
+INSERT OR IGNORE INTO schema_migrations(version) VALUES(1);
+INSERT OR IGNORE INTO schema_migrations(version) VALUES(2);
+CREATE TABLE IF NOT EXISTS preferences(id INTEGER PRIMARY KEY, content TEXT NOT NULL, private INTEGER NOT NULL, updated_at REAL NOT NULL, UNIQUE(content,private));
+INSERT OR IGNORE INTO schema_migrations(version) VALUES(3);

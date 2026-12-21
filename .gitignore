@@ -1,0 +1,38 @@
+
+.env
+.env.*
+!.env.example
+.venv/
+.venv-airllm/
+models/
+data/
+__pycache__/
+*.pyc
+frontend/node_modules/
+extensions/tools/site_build/node_modules/
+frontend/dist/
+frontend/test-results/
+
+# Ignore nested README files; keep the repository README visible
+/README*
+**/README*
+!/README.md
+
+# Ignore license files
+LICENSE*
+LICENCE*
+**/LICENSE*
+**/LICENCE*
+
+# Local editor configuration and backups
+.codex/
+.cursor/
+.vscode/
+backups/
+# Rust build output
+**/target/
+# Local databases and logs
+*.db
+*.sqlite
+*.sqlite3
+*.log

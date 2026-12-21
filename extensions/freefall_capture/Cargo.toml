@@ -1,0 +1,23 @@
+[package]
+name = "jarvis-freefall-capture"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Windows capture is reused from references/freefall (MIT; see its LICENSE).
+[dependencies]
+freefall-client-core = { path = "../../references/freefall/clients/core" }
+freefall-windows = { path = "../../references/freefall/clients/windows" }
+serde_json = "=1.0.157"
+serde = { version = "=1.0.230", features = ["derive"] }
+windows-sys = { version = "=0.61.2", features = [
+  "Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging", "Win32_System_LibraryLoader",
+  "Win32_UI_Input_KeyboardAndMouse",
+] }
+windows = { version = "=0.62.2", features = [
+  "Win32_Foundation",
+  "Win32_Media_Audio_Endpoints",
+  "Win32_System_Com",
+  "Win32_System_Threading",
+  "Win32_UI_WindowsAndMessaging",
+] }

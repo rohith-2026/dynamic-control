@@ -1,0 +1,15 @@
+# Existing .env remains the source of provider credentials and cloud enablement.
+[backend]
+host = "127.0.0.1"
+port = 8765
+max_pending_tasks = 16
+max_turns = 6
+max_tool_calls = 8
+task_timeout_seconds = 180
+max_output_tokens = 512
+history_messages = 12
+retention_days = 30
+default_private = true
+
+[tools]
+allowlist = ["system_resources", "model_inventory", "knowledge_search", "process_inventory", "service_inventory", "open_url", "launch_app", "window_action", "openjarvis_all", "ankit_all"]
