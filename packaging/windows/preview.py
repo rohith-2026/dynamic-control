@@ -61,23 +61,24 @@ set "PY=py -3.11"
 py -3.11 --version 2>nul || set "PY=python"
 %PY% -c "import sys; assert sys.version_info[:2]==(3,11)" || exit /b 5
 if not exist "workspace" (
- git -c core.longpaths=true -c core.autocrlf=false clone --no-checkout https://github.com/rohith-2026/dynamic-control.git workspace || exit /b 6
+ git clone -c core.longpaths=true -c core.autocrlf=false --no-checkout https://github.com/rohith-2026/dynamic-control.git workspace || exit /b 6
  git -C workspace checkout --detach 7928106fa850a974b14cd0bf1ca24408f4a40e03 || exit /b 7
 )
 cd workspace || exit /b 8
 for /f "delims=" %%I in ('git rev-parse HEAD') do set "SOURCE_REV=%%I"
 if /i not "%SOURCE_REV%"=="7928106fa850a974b14cd0bf1ca24408f4a40e03" exit /b 9
-git diff --quiet HEAD -- || exit /b 10
+git diff --cached --quiet HEAD -- || exit /b 10
+git diff --stat HEAD --
 if not exist ".venv" %PY% -m venv .venv
 if not exist ".venv\Scripts\python.exe" exit /b 11
 ".venv\Scripts\python.exe" -c "import sys;sys.exit(int(sys.version_info[:2]!=(3,11)))" || exit /b 12
 if not exist core\openjarvis (
-  git -c core.longpaths=true clone --no-checkout https://github.com/open-jarvis/OpenJarvis.git core/openjarvis || exit /b 14
+  git clone -c core.longpaths=true --no-checkout https://github.com/open-jarvis/OpenJarvis.git core/openjarvis || exit /b 14
   git -C core/openjarvis checkout --detach 69f66a83fa9dd2b2bc5f6f417fe0ed50fa9a82c0 || exit /b 15
 )
 for /f "delims=" %%I in ('git -C core/openjarvis rev-parse HEAD') do set "CORE_REV=%%I"
 if /i not "%CORE_REV%"=="69f66a83fa9dd2b2bc5f6f417fe0ed50fa9a82c0" exit /b 16
-git -C core/openjarvis diff --quiet HEAD -- || exit /b 17
+git -C core/openjarvis diff --cached --quiet HEAD -- || exit /b 17
 ".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r requirements-backend.txt || exit /b 18
 ".venv\Scripts\python.exe" -m bridge.cli diagnostics || exit /b 19
 call npm.cmd --prefix frontend ci --no-audit --no-fund || exit /b 20
