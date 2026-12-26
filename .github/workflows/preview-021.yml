@@ -1,0 +1,98 @@
+name: Windows preview candidate
+on:
+  push:
+    branches: ['launch/windows-preview-021']
+    paths: ['packaging/windows/**', '.github/workflows/preview-021.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: packaging/windows
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Compile the installer with Inno Setup
+        shell: pwsh
+        run: |
+          python packaging/windows/preview.py
+          $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $compiler)) {
+            choco install innosetup -y --no-progress
+          }
+          & $compiler setup.iss
+          if ($LASTEXITCODE) { throw 'Installer build failed' }
+      - name: Install in a fresh user directory
+        shell: pwsh
+        run: |
+          $exe = (Resolve-Path 'out/Dynamic-Control-Setup-x64.exe').Path
+          $process = Start-Process -FilePath $exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/LOG=install.log' -Wait -PassThru
+          $work = "$env:LOCALAPPDATA\Programs\DynamicControlPreview\workspace"
+          if ($process.ExitCode -ne 0 -or !(Test-Path "$work\frontend\dist\index.html")) {
+            Get-Content install.log -Tail 22
+            if (Test-Path "$work\scripts\quickstart.ps1") {
+              Push-Location $work
+              try { .\scripts\quickstart.ps1 -SkipLaunch } finally { Pop-Location }
+            }
+            throw 'Installer did not complete'
+          }
+      - name: Verify session, document search and video duration
+        shell: pwsh
+        run: |
+          $dest = (Resolve-Path out).Path
+          $work = "$env:LOCALAPPDATA\Programs\DynamicControlPreview\workspace"
+          Copy-Item capture.py "$work\capture.py"
+          Set-Location $work
+          New-Item -Type Directory -Path out | Out-Null
+          .\.venv\Scripts\python.exe -m pip install imageio-ffmpeg==0.6.0
+          .\.venv\Scripts\python.exe -m playwright install ffmpeg
+          .\.venv\Scripts\python.exe capture.py
+          if ($LASTEXITCODE) { throw 'Capture test failed' }
+          Copy-Item out/* $dest
+      - name: Verify uninstall keeps user data
+        shell: pwsh
+        run: |
+          $app = "$env:LOCALAPPDATA\Programs\DynamicControlPreview"
+          $p = Start-Process -FilePath "$app\unins000.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -PassThru -Wait
+          if ($p.ExitCode -or (Test-Path "$app\launch.cmd") -or !(Test-Path "$app\workspace\README.md")) { throw 'Uninstall check failed' }
+          Get-ChildItem out -File | Get-FileHash -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path -Leaf $_.Path)" } | Set-Content SHA256SUMS -Encoding ascii
+          Move-Item SHA256SUMS out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-preview
+          path: out/
+          if-no-files-found: error
+  draft:
+    runs-on: ubuntu-latest
+    needs: test
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-preview
+          path: out
+      - name: Stage a private draft for maintainer review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd out
+          sha256sum -c SHA256SUMS
+          gh release create v0.2.0-preview.1 --draft --prerelease --target "$GITHUB_SHA" --title "Dynamic Control for Windows · Developer preview 1" --notes-file - ./* <<'NOTES'
+          Try the Windows command center and search a local document. Watch the 60-second screen recording below, made on a clean Windows runner with sample text and no provider credentials.
+
+          **Online installer for Windows x64** · Requires Git for Windows, Python 3.11 with the py launcher, Node.js 24 with npm, internet access and permission to run local PowerShell scripts. Allow several GB for the checkout and dependencies. The executable is unsigned. Check its SHA-256 against SHA256SUMS before running. If Windows or your organization blocks unsigned programs, use the source instructions instead.
+
+          The installer fetches application revision 7928106 and its pinned OpenJarvis dependency. Use Launch JARVIS and Stop JARVIS in the Start menu. Uninstall removes the launcher and shortcuts and preserves the workspace in %LOCALAPPDATA%\Programs\DynamicControlPreview for manual review.
+
+          Tested on a clean runner with real local indexing and retrieval. No models or API credits are bundled. Cloud provider calls, voice and desktop automation still need testing. Use sample data and check permissions before enabling tools.
+          NOTES
