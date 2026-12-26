@@ -180,8 +180,8 @@ def record():
         finally:
             ctx.close()
             browser.close()
+        clip=str(video.path())
     ff=imageio_ffmpeg.get_ffmpeg_exe()
-    clip=str(video.path())
     raw_duration=imageio_ffmpeg.count_frames_and_secs(clip)[1]
     if raw_duration<57: raise RuntimeError('Incomplete recording')
     subprocess.run([ff,'-loglevel','error','-y','-ss',str(max(0,raw_duration-duration)),'-i',clip,'-vf','fps=24,tpad=stop_mode=clone:stop_duration=4','-t','60','-an','-pix_fmt','yuv420p','-c:v','libx264','-crf','17','-preset','fast','-movflags','+faststart','out/Dynamic-Control-60s.mp4'],check=True)
