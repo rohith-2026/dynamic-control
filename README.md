@@ -4,7 +4,9 @@
 
 [Try it on Windows](#windows-setup) · [Find a first issue](https://github.com/rohith-2026/dynamic-control/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [Help wanted](https://github.com/rohith-2026/dynamic-control/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) · [Project status](IMPLEMENTATION.md)
 
-> **Developer preview.** The current interface runs in your browser with a local Python backend. A packaged Windows installer is still in development. Fresh-install reports are especially useful.
+> **Developer preview.** The current interface runs in your browser with a local Python backend. The [Windows x64 online installer](https://github.com/rohith-2026/dynamic-control/releases/tag/v0.2.0-preview.1) is unsigned. It requires Git for Windows, Python 3.11, Node.js 24 with npm and an internet connection. Verify its SHA-256 before running.
+
+[Product page](https://dynamic-control.shiningchest128.chatgpt.site) · [Watch the 60-second demo](https://dynamic-control.shiningchest128.chatgpt.site/#walkthrough) · [Development updates](docs/updates)
 
 [![Windows checks](https://github.com/rohith-2026/dynamic-control/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/rohith-2026/dynamic-control/actions/workflows/windows.yml)
 
