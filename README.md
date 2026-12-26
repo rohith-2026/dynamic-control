@@ -6,6 +6,8 @@
 
 > **Developer preview.** The current interface runs in your browser with a local Python backend. A packaged Windows installer is still in development. Fresh-install reports are especially useful.
 
+[![Windows checks](https://github.com/rohith-2026/dynamic-control/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/rohith-2026/dynamic-control/actions/workflows/windows.yml)
+
 ## What can I try?
 
 | Try this | What to look for |
@@ -18,6 +20,22 @@
 ## Windows setup
 
 Use Git, Python 3.11 with the Windows Python launcher, and Node.js with npm. Start in PowerShell in the folder where you keep projects. Review the scripts before running them. Run each block separately and stop if a command fails.
+
+**Quick start on a fresh clone**
+
+```powershell
+git clone https://github.com/rohith-2026/dynamic-control.git
+Set-Location dynamic-control
+.\scripts\quickstart.ps1
+```
+
+The [setup script](scripts/quickstart.ps1) creates a Python environment if needed, fetches the pinned OpenJarvis source, installs backend dependencies, rebuilds the frontend with `npm ci`, and opens the command center. Use a fresh clone because `npm ci` replaces the frontend dependency directory.
+
+To build without opening a window, use `.\scripts\quickstart.ps1 -SkipLaunch`. This path passed [Windows CI](https://github.com/rohith-2026/dynamic-control/actions/runs/51922051526) with Python 3.11 and Node.js 24. Interactive launch and live provider calls still need [Windows testers](https://github.com/rohith-2026/dynamic-control/issues/1).
+
+### Manual setup
+
+Use these steps **instead of** the quick start if you want to inspect each stage.
 
 **1. Clone the project and create a clean environment.**
 
@@ -83,7 +101,7 @@ The service listens on loopback. A local interface can still use hosted models. 
 
 ## Contribute
 
-Start with a [Windows setup check](https://github.com/rohith-2026/dynamic-control/issues) or pick a small UI or model-routing fix. A report of the first failing command is useful even without a code change.
+Read the [contributor guide](CONTRIBUTING.md), then start with a [Windows setup check](https://github.com/rohith-2026/dynamic-control/issues/1) or pick a small UI or model-routing fix. A report of the first failing command is useful even without a code change.
 
 1. Fork this repository and branch from `main`. Keep the change focused on one issue.
 2. Work in `bridge/` for the API, `extensions/` for model routing, `frontend/` for the interface, or `tests/` for regression coverage.
