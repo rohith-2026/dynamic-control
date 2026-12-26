@@ -36,3 +36,6 @@ backups/
 *.sqlite
 *.sqlite3
 *.log
+
+# Pinned upstream checkout restored by scripts/quickstart.ps1
+/core/openjarvis/
