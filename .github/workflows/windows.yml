@@ -1,0 +1,89 @@
+name: Windows checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source:
+    name: Python and PowerShell syntax
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            bridge
+            extensions
+            scripts
+            tests
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile project Python files
+        run: python -m compileall -q bridge extensions scripts tests
+      - name: Parse PowerShell scripts without executing them
+        shell: pwsh
+        run: |
+          $failures = @()
+          Get-ChildItem -Path scripts -Filter *.ps1 -Recurse | ForEach-Object {
+            $errorsFound = $null
+            $tokens = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile(
+              $_.FullName, [ref]$tokens, [ref]$errorsFound
+            )
+            foreach ($problem in $errorsFound) {
+              $failures += "$($_.Name) line $($problem.Extent.StartLineNumber) - $($problem.Message)"
+            }
+          }
+          if ($failures.Count) { throw ($failures -join [Environment]::NewLine) }
+
+      - name: Verify setup refuses to overwrite an incomplete environment
+        shell: pwsh
+        run: |
+          $fixture = Join-Path $env:RUNNER_TEMP 'jarvis-setup-check'
+          New-Item -ItemType Directory -Path $fixture | Out-Null
+          foreach ($part in '.venv', 'scripts', 'frontend') {
+            New-Item -ItemType Directory -Path (Join-Path $fixture $part) | Out-Null
+          }
+          Copy-Item scripts/quickstart.ps1 "$fixture/scripts/"
+          foreach ($file in 'scripts/open.ps1', 'scripts/setup.ps1', 'requirements-backend.txt', 'frontend/package-lock.json', '.venv/marker') {
+            Set-Content -Path (Join-Path $fixture $file) -Value 'fixture'
+          }
+          $before = (Get-Location).Path
+          try {
+            & "$fixture/scripts/quickstart.ps1" -SkipLaunch
+            throw 'Expected an incomplete environment error'
+          } catch {
+            if ($_.Exception.Message -notlike 'The existing .venv is incomplete*') { throw }
+          }
+          if ((Get-Location).Path -ne $before) { throw 'Working directory changed' }
+          if ((Get-Content "$fixture/.venv/marker") -ne 'fixture') { throw 'Environment changed' }
+
+  frontend:
+    name: TypeScript and Vite build
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: frontend
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
