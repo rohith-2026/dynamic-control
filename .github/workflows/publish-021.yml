@@ -1,0 +1,65 @@
+name: Publish verified Dynamic Control preview
+on:
+  push:
+    branches: ['launch/windows-preview-021']
+    paths: ['.github/workflows/publish-021.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require the reviewed candidate, asset checksums and successful Windows run
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          TAG: v0.2.0-preview.1
+          CANDIDATE: d184650a2f690b136e8f06a255e3d65fc987b306
+          RUN_ID: 51948529181
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh run view "$RUN_ID" --json headSha,conclusion --jq '.headSha + ":" + .conclusion')" = "$CANDIDATE:success"
+          test "$(gh release view "$TAG" --json isDraft,isPrerelease,targetCommitish --jq '(.isDraft|tostring)+":"+(.isPrerelease|tostring)+":"+.targetCommitish')" = "true:true:5e9790fa8b56ca3b7f044f7ed56e0ed2f74c136f"
+          mkdir verify
+          cd verify
+          gh release download "$TAG"
+          test -s Dynamic-Control-Setup-x64.exe
+          test -s Dynamic-Control-60s.mp4
+          test -s command.jpg
+          test -s search.jpg
+          test "$(ls -1 | wc -l)" = 5
+          sha256sum -c SHA256SUMS
+          echo "54191d83eeb91c473c9b9c98da3785c9add931c82c4bc09be02f822554439011  SHA256SUMS" | sha256sum -c -
+          mkdir ../recording
+          cd ../recording
+          gh run download "$RUN_ID" -n verified-preview
+          echo "4839bd0fd250d8cd1cfb8062d2bc81bee49a04b2e8f5a8788bc833be91cd44bc  SHA256SUMS" | sha256sum -c -
+          sha256sum -c SHA256SUMS
+          cmp Dynamic-Control-Setup-x64.exe ../verify/Dynamic-Control-Setup-x64.exe
+          gh release upload "$TAG" Dynamic-Control-60s.mp4 command.jpg search.jpg SHA256SUMS --clobber
+          mkdir ../check
+          cd ../check
+          gh release download "$TAG"
+          cmp SHA256SUMS ../recording/SHA256SUMS
+          sha256sum -c SHA256SUMS
+          cat > ../notes.md <<'NOTES'
+          [Watch the captioned screen recording](https://github.com/rohith-2026/dynamic-control/releases/download/v0.2.0-preview.1/Dynamic-Control-60s.mp4) · [Manual setup](https://github.com/rohith-2026/dynamic-control#manual-setup) · [Report a setup issue](https://github.com/rohith-2026/dynamic-control/issues/1)
+
+          ## Try the Windows x64 developer preview
+
+          1. Install Git for Windows, Python 3.11 with the py launcher and Node.js 24 with npm. Allow several GB of free space and an internet connection.
+          2. Download `Dynamic-Control-Setup-x64.exe`. This is an unsigned online installer. Check it with `Get-FileHash .\Dynamic-Control-Setup-x64.exe -Algorithm SHA256` and compare the result with `SHA256SUMS`. If your organization blocks unsigned apps, follow its policy.
+          3. Run setup under your normal account and select **Launch JARVIS** in the Start menu. Open **Local knowledge**, import a sample text file and search for a word from it.
+          4. Select **Stop JARVIS** when finished. Uninstalling removes shortcuts and leaves the workspace under `%LOCALAPPDATA%\Programs\DynamicControlPreview` so you can review your data before removing it.
+
+          ## What was tested
+
+          The installer downloads application revision [7928106](https://github.com/rohith-2026/dynamic-control/commit/7928106fa850a974b14cd0bf1ca24408f4a40e03), the pinned OpenJarvis dependency and supporting packages. [Windows verification](https://github.com/rohith-2026/dynamic-control/actions/runs/51947739533) covered installation, a local browser session, system readings, retrieval of a sample passage and uninstall. The same installer was used for the [final recording](https://github.com/rohith-2026/dynamic-control/actions/runs/51948529181).
+
+          There are no bundled models or API credits. The walkthrough uses local search. Voice, cloud inference and desktop actions were outside the test. A machine without an input device may display “Requested device not found”. The notice can be dismissed for text search.
+          NOTES
+          gh release edit "$TAG" --notes-file ../notes.md --draft=false --prerelease
+          gh release view "$TAG" --json url,assets,isDraft --jq '[.url,.isDraft,(.assets[] | .name)]'
