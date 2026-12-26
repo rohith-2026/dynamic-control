@@ -51,6 +51,8 @@ After installation use Launch JARVIS in the Start menu. Close the backend with S
 
 Path('install.cmd').write_text(r'''@echo off
 setlocal
+set "SOURCE_REV="
+set "CORE_REV="
 cd /d "%~dp0" || exit /b 1
 where git.exe >nul || exit /b 2
 where node.exe >nul || exit /b 3
@@ -63,7 +65,8 @@ if not exist "workspace" (
  git -C workspace checkout --detach 7928106fa850a974b14cd0bf1ca24408f4a40e03 || exit /b 7
 )
 cd workspace || exit /b 8
-git rev-parse HEAD | findstr /x 7928106fa850a974b14cd0bf1ca24408f4a40e03 >nul || exit /b 9
+for /f "delims=" %%I in ('git rev-parse HEAD') do set "SOURCE_REV=%%I"
+if /i not "%SOURCE_REV%"=="7928106fa850a974b14cd0bf1ca24408f4a40e03" exit /b 9
 git diff --quiet HEAD -- || exit /b 10
 if not exist ".venv" %PY% -m venv .venv
 if not exist ".venv\Scripts\python.exe" exit /b 11
@@ -72,7 +75,8 @@ if not exist core\openjarvis (
   git -c core.longpaths=true clone --no-checkout https://github.com/open-jarvis/OpenJarvis.git core/openjarvis || exit /b 14
   git -C core/openjarvis checkout --detach 69f66a83fa9dd2b2bc5f6f417fe0ed50fa9a82c0 || exit /b 15
 )
-git -C core/openjarvis rev-parse HEAD | findstr /x 69f66a83fa9dd2b2bc5f6f417fe0ed50fa9a82c0 >nul || exit /b 16
+for /f "delims=" %%I in ('git -C core/openjarvis rev-parse HEAD') do set "CORE_REV=%%I"
+if /i not "%CORE_REV%"=="69f66a83fa9dd2b2bc5f6f417fe0ed50fa9a82c0" exit /b 16
 git -C core/openjarvis diff --quiet HEAD -- || exit /b 17
 ".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r requirements-backend.txt || exit /b 18
 ".venv\Scripts\python.exe" -m bridge.cli diagnostics || exit /b 19
