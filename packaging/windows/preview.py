@@ -34,7 +34,7 @@ begin
   if Step = ssPostInstall then begin
     WizardForm.StatusLabel.Caption := 'Downloading the pinned source and installing dependencies. See the terminal for progress.';
     if not Exec(ExpandConstant('{cmd}'), '/D /C install.cmd', ExpandConstant('{app}'), SW_SHOW, ewWaitUntilTerminated, ExitCode) or (ExitCode <> 0) then begin
-      SuppressibleMsgBox('Setup could not finish. Check the prerequisites, then use Repair installation from the Start menu.', mbError, MB_OK, IDOK);
+      SuppressibleMsgBox('Setup could not finish (step ' + IntToStr(ExitCode) + '). Check the prerequisites, then use Repair installation from the Start menu.', mbError, MB_OK, IDOK);
       Abort;
     end;
   end;
@@ -43,7 +43,7 @@ end;
 
 Path('before.txt').write_text(r'''Dynamic Control | Windows developer preview
 
-You need 64-bit Windows, Git for Windows, Python 3.11 with the py launcher, Node.js 24 with npm, and an internet connection. Your PowerShell policy must allow local scripts. Install under your normal Windows user account. Allow several GB for source, dependencies and temporary files.
+You need 64-bit Windows, Git for Windows, Python 3.11 with the py launcher, Node.js 24 with npm, and an internet connection. Install under your normal Windows user account. Allow several GB for source, dependencies and temporary files.
 
 This online setup downloads the public Dynamic Control source at revision 7928106, its pinned OpenJarvis dependency and the Python and npm packages. No model weights, API keys or paid model subscription are included. Review provider settings before entering private information.
 
@@ -67,7 +67,17 @@ git rev-parse HEAD | findstr /x 7928106fa850a974b14cd0bf1ca24408f4a40e03 >nul ||
 git diff --quiet HEAD -- || exit /b 10
 if not exist ".venv" %PY% -m venv .venv
 if not exist ".venv\Scripts\python.exe" exit /b 11
-powershell.exe -NoProfile -NonInteractive -File ".\scripts\quickstart.ps1" -SkipLaunch || exit /b 12
+".venv\Scripts\python.exe" -c "import sys;sys.exit(int(sys.version_info[:2]!=(3,11)))" || exit /b 12
+if not exist core\openjarvis (
+  git -c core.longpaths=true clone --no-checkout https://github.com/open-jarvis/OpenJarvis.git core/openjarvis || exit /b 14
+  git -C core/openjarvis checkout --detach 69f66a83fa9dd2b2bc5f6f417fe0ed50fa9a82c0 || exit /b 15
+)
+git -C core/openjarvis rev-parse HEAD | findstr /x 69f66a83fa9dd2b2bc5f6f417fe0ed50fa9a82c0 >nul || exit /b 16
+git -C core/openjarvis diff --quiet HEAD -- || exit /b 17
+".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r requirements-backend.txt || exit /b 18
+".venv\Scripts\python.exe" -m bridge.cli diagnostics || exit /b 19
+call npm.cmd --prefix frontend ci --no-audit --no-fund || exit /b 20
+call npm.cmd --prefix frontend run build || exit /b 21
 if not exist frontend\dist\index.html exit /b 13
 exit /b 0
 ''',encoding='utf-8')
