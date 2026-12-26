@@ -1,0 +1,91 @@
+name: Record a local search without voice input
+on:
+  push:
+    branches: ['launch/windows-preview-021']
+    paths: ['.github/workflows/record-021.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: packaging/windows
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-preview
+          run-id: 51947739533
+          github-token: ${{ github.token }}
+          path: candidate
+      - name: Use the verified installer and dismiss the runner's missing device notice
+        shell: python
+        run: |
+          from pathlib import Path
+          import hashlib, runpy, shutil
+          setup = Path("candidate/Dynamic-Control-Setup-x64.exe")
+          assert hashlib.sha256(setup.read_bytes()).hexdigest()=="3e127ef64ac3842a2b6073f7c30cda861cf19155833b351170aca59464f60865"
+          Path("out").mkdir()
+          shutil.copy(setup, "out")
+          runpy.run_path('packaging/windows/preview.py')
+          f=Path('capture.py')
+          marker='            start=time.monotonic()'
+          assert marker in f.read_text()
+          change="""            p.wait_for_timeout(2500)
+                      banner=p.get_by_role('alert').filter(has_text="Requested device not found")
+                      if banner.is_visible():
+                          banner.get_by_role('button', name='Dismiss error').click()
+                          print('Acknowledged missing AV device on this runner. No voice input used.')
+                      p.wait_for_timeout(350)
+                      assert not p.locator('.error-banner').is_visible()
+          """
+          f.write_text(f.read_text().replace(marker, change+marker))
+      - name: Install in a fresh user directory
+        shell: pwsh
+        run: |
+          $exe = (Resolve-Path 'out/Dynamic-Control-Setup-x64.exe').Path
+          $process = Start-Process -FilePath $exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/LOG=install.log' -Wait -PassThru
+          $work = "$env:LOCALAPPDATA\Programs\DynamicControlPreview\workspace"
+          if ($process.ExitCode -ne 0 -or !(Test-Path "$work\frontend\dist\index.html")) {
+            Get-Content install.log -Tail 22
+            if (Test-Path "$work\scripts\quickstart.ps1") {
+              Push-Location $work
+              try { .\scripts\quickstart.ps1 -SkipLaunch } finally { Pop-Location }
+            }
+            throw 'Installer did not complete'
+          }
+      - name: Verify session, document search and video duration
+        shell: pwsh
+        run: |
+          $dest = (Resolve-Path out).Path
+          $work = "$env:LOCALAPPDATA\Programs\DynamicControlPreview\workspace"
+          Copy-Item capture.py "$work\capture.py"
+          Set-Location $work
+          New-Item -Type Directory -Path out | Out-Null
+          .\.venv\Scripts\python.exe -m pip install imageio-ffmpeg==0.6.0
+          .\.venv\Scripts\python.exe -m playwright install ffmpeg
+          .\.venv\Scripts\python.exe capture.py
+          if ($LASTEXITCODE) { throw 'Capture test failed' }
+          Copy-Item out/* $dest
+      - name: Verify uninstall keeps user data
+        shell: pwsh
+        run: |
+          $app = "$env:LOCALAPPDATA\Programs\DynamicControlPreview"
+          $p = Start-Process -FilePath "$app\unins000.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -PassThru -Wait
+          if ($p.ExitCode -or (Test-Path "$app\launch.cmd") -or !(Test-Path "$app\workspace\README.md")) { throw 'Uninstall check failed' }
+          Get-ChildItem out -File | Get-FileHash -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path -Leaf $_.Path)" } | Set-Content SHA256SUMS -Encoding ascii
+          Move-Item SHA256SUMS out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-preview
+          path: out/
+          if-no-files-found: error
